@@ -1,0 +1,90 @@
+[
+ {
+  "cenario": "GET /api/produtos (catálogo no PostgreSQL)",
+  "usuarios": 10,
+  "requisicoes": 3295,
+  "duracao_s": 14.9,
+  "req_por_s": 221.1,
+  "ms_mediana": 41.5,
+  "ms_p95": 66.2,
+  "ms_max": 390.6,
+  "erros_pct": 0.0
+ },
+ {
+  "cenario": "GET /api/produtos (catálogo no PostgreSQL)",
+  "usuarios": 50,
+  "requisicoes": 1375,
+  "duracao_s": 15.3,
+  "req_por_s": 90.0,
+  "ms_mediana": 333.0,
+  "ms_p95": 1569.5,
+  "ms_max": 4213.6,
+  "erros_pct": 0.0
+ },
+ {
+  "cenario": "GET /api/produtos (catálogo no PostgreSQL)",
+  "usuarios": 100,
+  "requisicoes": 1532,
+  "duracao_s": 15.6,
+  "req_por_s": 98.2,
+  "ms_mediana": 620.1,
+  "ms_p95": 3405.7,
+  "ms_max": 6618.2,
+  "erros_pct": 0.0
+ },
+ {
+  "cenario": "GET /api/produtos (catálogo no PostgreSQL)",
+  "usuarios": 200,
+  "requisicoes": 905,
+  "duracao_s": 17.7,
+  "req_por_s": 51.1,
+  "ms_mediana": 3099.9,
+  "ms_p95": 9494.9,
+  "ms_max": 15726.6,
+  "erros_pct": 0.11
+ },
+ {
+  "cenario": "GET /index.html (página estática)",
+  "usuarios": 100,
+  "requisicoes": 2163,
+  "duracao_s": 15.3,
+  "req_por_s": 141.1,
+  "ms_mediana": 414.7,
+  "ms_p95": 2333.6,
+  "ms_max": 6522.5,
+  "erros_pct": 0.0
+ },
+ {
+  "cenario": "POST /api/search-by-image (WearIA)",
+  "usuarios": 1,
+  "requisicoes": 30,
+  "duracao_s": 21.5,
+  "req_por_s": 1.4,
+  "ms_mediana": 670.2,
+  "ms_p95": 1131.5,
+  "ms_max": 1244.1,
+  "erros_pct": 0.0
+ },
+ {
+  "cenario": "POST /api/search-by-image (WearIA)",
+  "usuarios": 5,
+  "requisicoes": 30,
+  "duracao_s": 23.7,
+  "req_por_s": 1.27,
+  "ms_mediana": 3335.8,
+  "ms_p95": 3787.7,
+  "ms_max": 6804.9,
+  "erros_pct": 0.0
+ },
+ {
+  "cenario": "POST /api/search-by-image (WearIA)",
+  "usuarios": 10,
+  "requisicoes": 30,
+  "duracao_s": 20.0,
+  "req_por_s": 1.5,
+  "ms_mediana": 6094.7,
+  "ms_p95": 6886.3,
+  "ms_max": 7141.9,
+  "erros_pct": 0.0
+ }
+]

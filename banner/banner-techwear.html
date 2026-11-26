@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Banner TechWear</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Banner Mostra de Trabalhos A3 · Expo São Judas 2026.2 — 90 x 120 cm (vertical).
+   Canvas 3402 x 4535 px CSS (1 px = 0,2646 mm; 1 pt = 1,333 px).
+   Fontes: título 106 px (80 pt) · seções 58 px (43,5 pt) · texto 40 px (30 pt) · menor texto 32 px (24 pt). */
+@page { size: 900mm 1200mm; margin: 0; }
+
+:root {
+  --bg: #0a0a0b;
+  --card: #2c2c2e;
+  --border: #3a3a3c;
+  --text: #f5f0e8;
+  --text-body: #e2ddd5;
+  --text-2: #cecece;
+  --silver: #b0b0b0;
+  --silver-grad: linear-gradient(135deg, #999999 0%, #e2e2e2 45%, #a8a8a8 100%);
+  --gain: #6b8e6b;
+  --gain-text: #a8c7a8;
+  --gain-soft: rgba(107, 142, 107, 0.18);
+  --loss: #c98282;
+  --loss-dark: #8f5656;
+  --warn: #d9b36c;
+  --warn-soft: rgba(217, 179, 108, 0.15);
+  --grid: rgba(255, 255, 255, 0.035);
+  --pad: 100px;
+  --gap: 40px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+html { overflow: hidden; width: 900mm; height: 1200mm; }
+body {
+  width: 900mm; height: 1200mm; overflow: hidden; position: relative;
+  font-family: 'Montserrat', Arial, sans-serif;
+  color: var(--text); font-size: 40px; line-height: 1.28;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.ms { font-family: 'Material Symbols Outlined'; font-weight: 300; font-style: normal; line-height: 1; letter-spacing: 0; text-transform: none; white-space: nowrap; direction: ltr; font-feature-settings: 'liga'; }
+.bg-grid { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 120px 120px; }
+.bg-glow { position: absolute; z-index: 0; border-radius: 50%; background: radial-gradient(circle, rgba(200,200,200,0.09) 0%, transparent 65%); }
+.page { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; padding: 70px var(--pad) 64px; }
+
+/* ---------- CABEÇALHO ---------- */
+header { display: grid; grid-template-columns: 1fr auto; column-gap: 60px; align-items: start; padding-bottom: 40px; border-bottom: 3px solid var(--border); }
+.head-main .usjt { height: 100px; display: block; }
+h1 { font-size: 106px; line-height: 1.04; font-weight: 800; letter-spacing: -2.5px; margin-top: 34px; }
+h1 span { color: #d0d0d0; }
+.authors { margin-top: 26px; font-size: 40px; font-weight: 600; line-height: 1.32; }
+.advisor { margin-top: 12px; font-size: 40px; color: var(--text-body); }
+.advisor b { color: var(--text); font-weight: 700; }
+.course { margin-top: 8px; font-size: 38px; color: var(--text-2); font-weight: 500; }
+.brand { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; width: 820px; height: 100%; border: 2px solid var(--border); border-radius: 36px; background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.08), rgba(255,255,255,.01) 70%); padding: 40px; }
+.brand img { width: 700px; display: block; }
+.brand .tag { font-size: 38px; color: var(--text-2); font-weight: 600; text-align: center; line-height: 1.25; }
+.brand .event { font-size: 35px; color: var(--text-2); text-align: center; border-top: 2px solid var(--border); padding-top: 18px; width: 100%; }
+
+/* ---------- COLUNAS ---------- */
+.cols { flex: 1; display: grid; grid-template-columns: 1fr 1.03fr 1.12fr; gap: var(--gap); margin-top: var(--gap); }
+.col { display: flex; flex-direction: column; gap: 32px; }
+.panel { background: linear-gradient(180deg, rgba(35,35,37,.93), rgba(24,24,26,.93)); border: 1px solid var(--border); border-radius: 28px; padding: 36px 40px; }
+.panel.grow { flex: 1; display: flex; flex-direction: column; }
+.push { margin-top: auto !important; }
+.sec-h { display: flex; align-items: center; gap: 20px; margin-bottom: 26px; }
+.sec-h .n { width: 70px; height: 70px; border-radius: 50%; background: var(--silver-grad); color: var(--bg); font-weight: 800; font-size: 36px; display: grid; place-items: center; flex-shrink: 0; }
+.sec-h h2 { font-size: 58px; font-weight: 800; letter-spacing: -1px; line-height: 1.04; }
+.cap { font-size: 36px; color: var(--text-2); line-height: 1.25; }
+.src { font-size: 34px; color: #c2c2c2; font-weight: 500; }
+.hl { color: var(--text); font-weight: 700; }
+.label { font-size: 34px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-2); font-weight: 700; margin: 20px 0 8px; }
+
+/* Contexto */
+.stat { display: grid; grid-template-columns: 370px 1fr; column-gap: 22px; align-items: center; padding: 30px 0; border-top: 1px solid var(--border); }
+.stat:first-of-type { border-top: 0; padding-top: 0; }
+.stat .v { font-size: 134px; font-weight: 800; letter-spacing: -4px; line-height: .95; color: var(--loss); }
+.stat .v small { font-size: 66px; letter-spacing: -1px; }
+.stat .v.silver { color: #dedede; }
+.stat .t { font-size: 42px; line-height: 1.2; color: var(--text-body); }
+.stat .src { grid-column: 1 / -1; margin-top: 8px; }
+
+/* Objetivos */
+.goal { padding: 22px 26px; border-left: 6px solid var(--silver); background: rgba(255,255,255,.045); border-radius: 0 18px 18px 0; font-size: 40px; line-height: 1.24; }
+ul.check { list-style: none; }
+ul.check li { display: grid; grid-template-columns: 56px 1fr; gap: 10px; margin-top: 16px; font-size: 40px; line-height: 1.2; color: var(--text-body); }
+ul.check li .ms { font-size: 50px; color: var(--gain-text); }
+
+/* Arquitetura + pipeline */
+.flow { display: flex; flex-direction: column; }
+.node { display: grid; grid-template-columns: 116px 1fr; gap: 24px; align-items: center; }
+.node .ic { width: 116px; height: 116px; border-radius: 22px; background: var(--card); border: 2px solid var(--border); display: grid; place-items: center; }
+.node .ic .ms { font-size: 68px; color: var(--silver); }
+.node b { font-size: 40px; font-weight: 800; display: block; line-height: 1.08; }
+.node span { font-size: 37px; color: var(--text-2); line-height: 1.18; }
+.node.ai .ic { background: var(--gain-soft); border-color: rgba(107,142,107,.8); }
+.node.ai .ic .ms { color: var(--gain-text); }
+.vline { width: 116px; height: 40px; display: flex; justify-content: center; }
+.vline i { width: 4px; background: var(--border); }
+.sub { margin: 26px 0 22px 140px; padding: 20px 24px; border: 2px dashed rgba(107,142,107,.6); border-radius: 20px; }
+.sub .node { grid-template-columns: 90px 1fr; gap: 20px; }
+.sub .node .ic { width: 90px; height: 90px; border-radius: 20px; }
+.sub .node .ic .ms { font-size: 54px; }
+.sub .node b { font-size: 40px; }
+.sub .node span { font-size: 36px; }
+.sub .vline { width: 90px; height: 24px; }
+.sub .ttl { font-size: 37px; font-weight: 700; color: var(--gain-text); margin-bottom: 14px; }
+.formula { margin-top: 22px; padding: 20px 24px; border-radius: 18px; background: #000; border: 2px solid var(--border); font-size: 42px; font-weight: 700; }
+.formula i { font-style: normal; color: var(--gain-text); }
+.formula .cap { font-weight: 500; margin-top: 6px; }
+.math { margin-top: 24px; padding: 18px 24px; border: 1px solid var(--border); border-radius: 20px; background: rgba(255,255,255,.035); }
+.math h3 { font-size: 40px; margin-bottom: 8px; }
+.math p { font-size: 35px; line-height: 1.22; color: var(--text-body); margin-top: 10px; }
+.math code { color: var(--gain-text); font: inherit; font-weight: 700; }
+
+/* Qualidade */
+.ci { display: flex; align-items: stretch; gap: 0; margin-bottom: 26px; }
+.ci .st { flex: 1; text-align: center; background: var(--card); border: 2px solid var(--border); border-radius: 18px; padding: 16px 8px; }
+.ci .st .ms { font-size: 52px; color: var(--silver); display: block; }
+.ci .st b { display: block; font-size: 35px; font-weight: 800; margin-top: 6px; line-height: 1.1; }
+.ci .st.ok { border-color: rgba(107,142,107,.8); background: var(--gain-soft); }
+.ci .st.ok .ms { color: var(--gain-text); }
+.ci .ar { display: grid; place-items: center; width: 40px; }
+.ci .ar .ms { font-size: 40px; color: var(--text-2); }
+.practice { display: grid; grid-template-columns: 70px 1fr; gap: 16px; margin-top: 30px; }
+.practice .ms { font-size: 56px; color: var(--silver); }
+.practice b { font-size: 40px; font-weight: 800; display: block; line-height: 1.1; }
+.practice span { font-size: 38px; color: var(--text-body); line-height: 1.2; }
+
+/* Resultados */
+.shot { position: relative; border-radius: 18px; overflow: hidden; border: 2px solid var(--border); }
+.shot > img { display: block; width: 100%; }
+.results-shot { width: 80%; margin: 0 auto; }
+.shot .q { position: absolute; left: 18px; bottom: 18px; width: 210px; border: 4px solid var(--text); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+.shot .q img { width: 100%; display: block; }
+.shot .q span { position: absolute; top: 0; left: 0; right: 0; background: rgba(10,10,11,.85); font-size: 32px; font-weight: 700; text-align: center; padding: 2px 0; }
+.grp { font-size: 38px; font-weight: 700; margin-top: 16px; }
+.hbar { display: grid; grid-template-columns: 130px 1fr 160px; align-items: center; gap: 16px; margin-top: 10px; font-size: 38px; }
+.hbar .k { color: var(--text-body); font-weight: 600; }
+.hbar .tr { height: 44px; background: rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; }
+.hbar .tr i { display: block; height: 100%; border-radius: 10px; }
+.t1 { background: var(--silver-grad); }
+.t5 { background: linear-gradient(90deg, #4f6e4f, var(--gain)); }
+.hbar .val { font-weight: 800; font-size: 42px; text-align: right; }
+.hbar .val small { display: block; font-size: 34px; line-height: 1.1; color: var(--text-2); font-weight: 600; }
+
+table.load { width: 100%; border-collapse: collapse; font-size: 38px; }
+table.load th { font-size: 35px; color: var(--text-2); font-weight: 700; text-align: right; padding: 0 0 10px 10px; border-bottom: 2px solid var(--border); }
+table.load th:first-child, table.load td:first-child { text-align: left; padding-left: 0; }
+table.load td { text-align: right; padding: 7px 0 7px 10px; border-bottom: 1px solid rgba(58,58,60,.7); font-weight: 600; }
+table.load td.bad { color: var(--loss); }
+table.load td.good { color: var(--gain-text); }
+
+.sec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.chk { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 14px; background: var(--gain-soft); border: 1px solid rgba(107,142,107,.6); font-size: 37px; font-weight: 600; line-height: 1.12; }
+.chk b { font-size: 39px; color: var(--gain-text); white-space: nowrap; }
+.chk.warn { background: var(--warn-soft); border-color: rgba(217,179,108,.6); }
+.chk.warn b { color: var(--warn); }
+
+ul.dots { list-style: none; }
+ul.dots li { position: relative; padding-left: 38px; margin-top: 10px; font-size: 40px; line-height: 1.22; color: var(--text-body); }
+ul.dots li::before { content: ""; position: absolute; left: 4px; top: 16px; width: 18px; height: 18px; border-radius: 50%; background: var(--silver-grad); }
+ul.dots li.warn::before { background: var(--warn); }
+ul.dots li.next::before { background: var(--gain); }
+.refs-qr { display: grid; grid-template-columns: 1fr 240px; gap: 28px; align-items: end; }
+.refs p { font-size: 32px; line-height: 1.16; color: var(--text-2); margin-bottom: 8px; }
+.refs p b { color: var(--text); }
+.refs a { color: var(--gain-text); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.qr { text-align: center; }
+.qr img { width: 240px; height: 240px; display: block; border-radius: 14px; }
+.qr .cap { margin-top: 10px; color: var(--text); font-weight: 700; }
+.stat .bar { grid-column: 1 / -1; height: 20px; border-radius: 10px; background: rgba(255,255,255,.07); margin-top: 16px; overflow: hidden; }
+.stat .bar i { display: block; height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--loss-dark), var(--loss)); }
+.callout { margin-top: 20px; padding: 24px 26px; border-radius: 18px; background: var(--gain-soft); border: 1px solid rgba(107,142,107,.55); font-size: 40px; line-height: 1.22; display: flex; gap: 18px; }
+.callout .ms { font-size: 56px; color: var(--gain-text); }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow" style="width:2600px;height:2600px;right:-1000px;top:-1500px;"></div>
+<div class="bg-glow" style="width:2200px;height:2200px;left:-1100px;top:2000px;opacity:.5"></div>
+
+<div class="page">
+  <!-- ======================= CABEÇALHO ======================= -->
+  <header>
+    <div class="head-main">
+      <img class="usjt" src="assets/logo-usjt-branco.svg" alt="Universidade São Judas Tadeu">
+      <h1>TechWear: busca visual com IA para <span>encontrar a peça certa na moda online</span></h1>
+      <div class="authors">Arthur Medina Barbosa · Carlos Henrique dos Santos Silva · Lucas Almeida Santana · Matheus Melo de Carvalho Barreto · Thiago Cruz Silva · Victor Cajaiba de Oliveira</div>
+      <div class="advisor">Orientador: <b>Prof. Raulison Resende</b></div>
+      <div class="course">Ciência da Computação e Análise e Desenvolvimento de Sistemas · Campus Santo Amaro · 2026</div>
+    </div>
+    <div class="brand">
+      <img src="../sidebar logo.png" alt="Logo TechWear">
+      <div class="tag">E-commerce de moda esportiva com busca visual inteligente</div>
+      <div class="event">Mostra de Trabalhos A3 · Expo São Judas 2026.2</div>
+    </div>
+  </header>
+
+  <div class="cols">
+    <!-- =============== COLUNA ESQUERDA =============== -->
+    <div class="col">
+      <section class="panel">
+        <div class="sec-h"><span class="n">1</span><h2>Contexto &amp; Problema</h2></div>
+        <div class="stat"><div class="v silver">139<small> mi</small></div><div class="t">compraram online em 2026; <span class="hl">vestuário liderou</span> (48% no último mês)</div><div class="src">CNDL; SPC Brasil (2026)</div></div>
+        <div class="stat"><div class="v">75,6<small>%</small></div><div class="t">trocam de site quando <span class="hl">não encontram o produto</span></div><div class="bar"><i style="width:75.6%"></i></div><div class="src">Lett; Opinion Box (2020)</div></div>
+        <div class="stat"><div class="v">69,7<small>%</small></div><div class="t">usam a <span class="hl">busca interna</span> para encontrar produtos</div><div class="bar"><i style="width:69.7%"></i></div><div class="src">Lett; Opinion Box (2020)</div></div>
+        <div class="callout"><span class="ms">lightbulb</span><div><span class="hl">Dor central:</span> é difícil descrever roupa em palavras, e a loja perde o cliente na busca.</div></div>
+      </section>
+
+      <section class="panel">
+        <div class="sec-h"><span class="n">2</span><h2>Objetivos</h2></div>
+        <div class="goal"><span class="hl">Geral:</span> e-commerce de moda esportiva em que o cliente encontra peças <span class="hl">a partir de uma foto</span>.</div>
+        <div class="label">Específicos (cumpridos)</div>
+        <ul class="check">
+          <li><span class="ms">check_circle</span>Levantar as dores do comprador online</li>
+          <li><span class="ms">check_circle</span>Criar a loja: catálogo, carrinho, frete, pagamento e NF-e</li>
+          <li><span class="ms">check_circle</span>Implementar a busca visual WearIA</li>
+          <li><span class="ms">check_circle</span>Testar qualidade, segurança e desempenho</li>
+        </ul>
+      </section>
+
+      <section class="panel grow">
+        <div class="sec-h"><span class="n">3</span><h2>Qualidade e Segurança</h2></div>
+        <div class="ci">
+          <div class="st"><span class="ms">upload</span><b>git push</b></div>
+          <div class="ar"><span class="ms">chevron_right</span></div>
+          <div class="st ok"><span class="ms">science</span><b>pytest</b></div>
+          <div class="ar"><span class="ms">chevron_right</span></div>
+          <div class="st ok"><span class="ms">shield</span><b>Bandit</b></div>
+          <div class="ar"><span class="ms">chevron_right</span></div>
+          <div class="st ok"><span class="ms">inventory_2</span><b>pip-audit</b></div>
+        </div>
+        <div class="practice"><span class="ms">science</span><div><b>Pytest · 29/29</b><span>testes automatizados passaram; cobertura não medida.</span></div></div>
+        <div class="practice"><span class="ms">shield</span><div><b>Bandit · 4 alertas</b><span>1 alto: SHA-1 no cache, não em senhas; colisões podem afetar resultados. 3 médios (13/11/2026).</span></div></div>
+        <div class="practice"><span class="ms">inventory_2</span><div><b>pip-audit · 5 dependências</b><span>com vulnerabilidades conhecidas no relatório local (13/11/2026).</span></div></div>
+        <div class="practice"><span class="ms">bug_report</span><div><b>Pentest · 27/31</b><span>verificações locais; não é auditoria externa nem teste exaustivo.</span></div></div>
+        <div class="label">Estresse local · HTTPX</div>
+        <table class="load">
+          <tr><th>Usuários</th><th>req/s</th><th>p95</th><th>erros</th></tr>
+          <tr><td>10</td><td>221</td><td class="good">0,07 s</td><td class="good">0%</td></tr>
+          <tr><td>50</td><td>90</td><td>1,6 s</td><td class="good">0%</td></tr>
+          <tr><td>100</td><td>98</td><td class="bad">3,4 s</td><td class="good">0%</td></tr>
+          <tr><td>200</td><td>51</td><td class="bad">9,5 s</td><td>0,1%</td></tr>
+        </table>
+        <div class="cap" style="margin-top:8px">Local: 1 processo Uvicorn + PostgreSQL. Vazão cai de 221 para 90 req/s (10→50 usuários); possível saturação de conexões/processo.</div>
+      </section>
+    </div>
+
+    <!-- =============== COLUNA CENTRAL =============== -->
+    <div class="col">
+      <section class="panel">
+        <div class="sec-h"><span class="n">4</span><h2>Arquitetura e WearIA</h2></div>
+        <div class="flow">
+          <div class="node"><div class="ic"><span class="ms">devices</span></div><div><b>Site</b><span>HTML, CSS e JavaScript</span></div></div>
+          <div class="vline"><i></i></div>
+          <div class="node"><div class="ic"><span class="ms">api</span></div><div><b>API FastAPI (Python)</b><span>catálogo, pedidos e busca</span></div></div>
+          <div class="vline"><i></i></div>
+          <div class="node"><div class="ic"><span class="ms">database</span></div><div><b>PostgreSQL</b><span>produtos, pedidos e pagamentos</span></div></div>
+        </div>
+        <div class="sub">
+          <div class="ttl">WearIA: da foto ao Top 5</div>
+          <div class="node"><div class="ic"><span class="ms">center_focus_strong</span></div><div><b>YOLOv8n-seg</b><span>segmenta a pessoa e remove o fundo</span></div></div>
+          <div class="vline"><i></i></div>
+          <div class="node"><div class="ic"><span class="ms">palette</span></div><div><b>CLIP</b><span>classifica a peça e orienta o recorte por categoria</span></div></div>
+          <div class="vline"><i></i></div>
+          <div class="node ai"><div class="ic"><span class="ms">hub</span></div><div><b>KMeans + CLIP</b><span>cor dominante e vetores visuais da foto e catálogo</span></div></div>
+        </div>
+        <div class="formula">Score = <i>0,7</i> × cosseno CLIP + <i>0,3</i> × similaridade de cor<div class="cap">Vetores em cache na memória · pesos heurísticos, não calibrados experimentalmente</div></div>
+      </section>
+
+      <section class="panel grow">
+        <div class="label" style="margin-top:0">Protótipo: catálogo com filtros</div>
+        <div class="shot"><img src="assets/tela-catalogo.png" alt="Catálogo do TechWear"></div>
+        <div class="math push">
+          <h3>Matemática aplicada</h3>
+          <p><b>Busca:</b> <code>S = 0,7 × visual + 0,3 × cor</code><br>Ex.: 0,90 visual + 0,80 cor = <b>0,87</b>.</p>
+          <p><b>Frete (base ANTT):</b> <code>F = distância × R$ 3,8866/km</code><br>10 km = <b>R$ 38,87</b>, antes dos demais custos.</p>
+          <p><b>Dashboard:</b> regressão linear <code>ŷ = m × x + b</code> projeta vendas; <code>R² = 1 − SSres / SStot</code> mede o ajuste aos dados históricos.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- =============== COLUNA DIREITA =============== -->
+    <div class="col">
+      <section class="panel">
+        <div class="sec-h"><span class="n">5</span><h2>Resultados</h2></div>
+        <div class="shot results-shot"><img src="assets/tela-wearia.png" alt="Busca real na WearIA"></div>
+        <div class="cap" style="margin-top:10px">Nesta captura, o CLIP classificou a peça como “Camisetas” (incorreto); o ranking visual + cor pôs a jaqueta em 1º.</div>
+
+        <div class="label">Acerto · 33 itens / 33 buscas por cenário</div>
+        <div class="cap">Acaso: Top-1 3% · Top-5 15,2%. 3/33 fotos iguais não ficaram no Top-1: o ranking combina similaridade CLIP e cor; não força a peça consultada.</div>
+        <div class="grp">Foto do catálogo</div>
+        <div class="hbar"><span class="k">Top-1</span><div class="tr"><i class="t1" style="width:90.9%"></i></div><span class="val">90,9%<small>30/33</small></span></div>
+        <div class="hbar"><span class="k">Top-5</span><div class="tr"><i class="t5" style="width:97%"></i></div><span class="val">97,0%<small>32/33</small></span></div>
+        <div class="grp">Foto de cliente simulada*</div>
+        <div class="hbar"><span class="k">Top-1</span><div class="tr"><i class="t1" style="width:81.8%"></i></div><span class="val">81,8%<small>27/33</small></span></div>
+        <div class="hbar"><span class="k">Top-5</span><div class="tr"><i class="t5" style="width:93.9%"></i></div><span class="val">93,9%<small>31/33</small></span></div>
+        <div class="cap" style="margin-top:8px">Busca: mediana 0,7 s com 1 usuário, sem GPU.</div>
+
+        <div class="cap" style="margin-top:8px">* Transformações em fotos do catálogo: recorte, giro, luz, espelho e JPEG; não são fotos de clientes reais.</div>
+        <div class="cap" style="margin-top:8px">WearIA: 1,4 buscas/s e 0 erros com 10 usuários juntos.</div>
+
+        <div class="label">Segurança: 27 de 31 aprovados</div>
+        <div class="sec-grid">
+          <div class="chk">Controle de acesso <b>6/6</b></div>
+          <div class="chk">Injeção de SQL <b>5/5</b></div>
+          <div class="chk">Arquivos e pastas <b>10/10</b></div>
+          <div class="chk">Login e token <b>3/3</b></div>
+          <div class="chk">Upload e erros <b>3/3</b></div>
+          <div class="chk warn">Cabeçalhos e CORS <b>0/4</b></div>
+        </div>
+      </section>
+
+      <section class="panel grow">
+        <div class="sec-h"><span class="n">6</span><h2>Considerações finais</h2></div>
+        <ul class="dots">
+          <li>Buscar por foto acerta o produto no <span class="hl">Top-5 em 93,9% com fotos simuladas</span> (31/33).</li>
+          <li class="warn">Pentest sem invasão; ajustar <span class="hl">cabeçalhos, CORS</span> e atualizar dependências.</li>
+          <li class="warn">Estável até 10 usuários; acima de 50, usar <span class="hl">pool de conexões</span> e mais workers.</li>
+          <li class="next">Próximo passo: testes com usuários reais.</li>
+        </ul>
+        <div class="label push" style="padding-top:20px">Referências</div>
+        <div class="refs-qr">
+          <div class="refs">
+            <p>CNDL; SPC BRASIL. Consumo online no Brasil. 2026. Disponível em: <a href="https://site.cndl.org.br/com-recorde-historico-consumo-online-levou-139-milhoes-de-consumidores-as-compras-na-internet-no-ultimo-ano-aponta-pesquisa-cndlspc-brasil/">https://site.cndl.org.br/com-recorde-historico-consumo-online-levou-139-milhoes-de-consumidores-as-compras-na-internet-no-ultimo-ano-aponta-pesquisa-cndlspc-brasil/</a>. Acesso em: 26 nov. 2026.</p>
+            <p>LETT. Números do e-commerce no Brasil em 2019. 2020. Disponível em: <a href="https://dcx.lett.digital/numeros-ecommerce-2019/">https://dcx.lett.digital/numeros-ecommerce-2019/</a>. Acesso em: 26 nov. 2026.</p>
+            <p>RADFORD, A. et al. Learning transferable visual models from natural language supervision. ICML, 2021. Disponível em: <a href="https://proceedings.mlr.press/v139/radford21a.html">https://proceedings.mlr.press/v139/radford21a.html</a>. Acesso em: 26 nov. 2026.</p>
+          </div>
+          <div class="qr"><img src="assets/qr-github.svg" alt="QR Code do repositório"><div class="cap">GitHub</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<script>
+  // Verificação: fim de cada coluna e textos abaixo de 24 pt (32 px).
+  window.addEventListener('load', function () {
+    document.fonts.ready.then(function () {
+      var info = [].map.call(document.querySelectorAll('.col'), function (c) {
+        var maxB = 0;
+        c.querySelectorAll('*').forEach(function (e) { maxB = Math.max(maxB, e.getBoundingClientRect().bottom); });
+        return Math.round(maxB) + '/' + Math.round(c.getBoundingClientRect().bottom);
+      });
+      var hdr = document.querySelector('header').getBoundingClientRect().bottom;
+      var small = [];
+      document.querySelectorAll('body *').forEach(function (el) {
+        if (el.closest('.ms') || el.tagName === 'SCRIPT') return;
+        var hasText = [].some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+        var fs = parseFloat(getComputedStyle(el).fontSize);
+        if (hasText && fs < 33.9) small.push(el.tagName + '.' + el.className + ':' + fs);
+      });
+      document.body.setAttribute('data-cols', 'header ' + Math.round(hdr) + ' | ' + info.join(','));
+      document.body.setAttribute('data-small', small.slice(0, 8).join('|') || 'none');
+    });
+  });
+</script>
+</body>
+</html>

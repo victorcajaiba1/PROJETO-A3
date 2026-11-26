@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>E-commerce de roupas esportivas com busca visual inteligente por IA</b><br>
-  Projeto A3 — Análise e Projeto de Sistemas · USJT
+  Projeto A3 — Matemática Computacional Aplicada · USJT
 </p>
 
 <p align="center">
@@ -110,11 +110,15 @@ uvicorn backend.main:app --reload --port 8000
 - Site: `http://localhost:8000`
 - Documentação interativa da API: `http://localhost:8000/docs`
 
-**Acesso administrativo:** `admin@techwear.com` / `admin123` (superusuário fixo). O primeiro usuário cadastrado também vira admin.
+**Acesso administrativo:** as alterações de catálogo na API exigem uma senha forte definida pelo responsável no servidor (`ADMIN_PASSWORD`) e uma chave própria (`SECRET_KEY`). Não há senha padrão publicada; não compartilhe credenciais no repositório.
 
-**Testando a WearIA:** o catálogo padrão tem 33 produtos com foto (em `img/produtos/`). Envie qualquer foto de roupa — inclusive uma das próprias fotos do catálogo, que deve voltar em 1º lugar. Quando a foto mostra mais de uma peça (camiseta + short, por exemplo), escolha o **Tipo de peça** no filtro para guiar o recorte.
+**Testando a WearIA:** o catálogo padrão tem 33 produtos com foto (em `img/produtos/`). Envie uma foto de roupa e escolha o **Tipo de peça** para orientar o recorte, especialmente quando a imagem mostra mais de uma peça. Mesmo a mesma foto do catálogo pode não retornar em 1º lugar: a categoria detectada é uma sugestão e o ranking combina similaridade visual e cor.
 
-> Na primeira busca visual o YOLOv8n e o CLIP são baixados (~600 MB). Sem o backend, a WearIA usa uma busca local simplificada.
+> Na primeira busca visual, os modelos YOLOv8n-seg e CLIP precisam estar disponíveis (~600 MB). A busca visual real exige o backend FastAPI; sem ele, a página usa uma busca local simplificada.
+
+### Demo para a apresentação
+
+Acesse a demo em **[projeto-a3-production.up.railway.app](https://projeto-a3-production.up.railway.app/)**. Em 26/11/2026, a página e o endpoint `/api/health` responderam com sucesso. Antes da apresentação, valide também uma busca por imagem.
 
 ### Deploy na Railway
 
@@ -194,18 +198,24 @@ Ou pela CLI: `railway init` e depois `railway up`.
 
 ## 💾 Persistência de Dados
 
-Catálogo e pedidos ficam no **PostgreSQL** (`database/01_schema.sql`). O navegador guarda uma cópia do catálogo e os dados de sessão no `localStorage`:
+O catálogo e os pedidos enviados com sucesso pela API são persistidos no **PostgreSQL** (`database/01_schema.sql`). O navegador também mantém cópias e, no fluxo atual, os dados da conta do cliente e da sessão ficam somente no `localStorage`; a autenticação de cliente não está integrada às tabelas de usuários do banco. Se a API/banco estiver indisponível, o checkout demonstra o fluxo localmente, sem persistir o pedido no servidor.
 
 | Chave | Conteúdo |
 |---|---|
-| `tw_produtos` | Cópia do catálogo vinda de `/api/produtos` |
+| `tw_produtos` | Cópia local do catálogo; a fonte oficial é `/api/produtos` quando o servidor está disponível |
 | `tw_produtos_backup` | Catálogo editado neste navegador antes do banco (o Admin oferece publicar) |
-| `tw_carrinho` | Itens no carrinho |
-| `tw_usuarios` | Usuários cadastrados |
-| `tw_sessao` | Usuário logado |
-| `tw_pedidos` | Histórico de pedidos (`subtotal` = produtos, `total` = valor pago com frete, desconto e juros) |
-| `tw_perfil_<id>` | Dados de perfil de cada usuário |
+| `tw_carrinho` | Itens do carrinho no navegador |
+| `tw_usuarios` | Contas de cliente usadas pelo login local do frontend; não são sincronizadas com o banco |
+| `tw_sessao` | Sessão do cliente no navegador |
+| `tw_pedidos` | Cópia local do histórico; pedidos aceitos pela API também são gravados no PostgreSQL |
+| `tw_perfil_<id>` | Perfil de cliente no navegador |
 | `tw_dados_versao` | `servidor` quando o catálogo veio do banco; senão, versão do catálogo padrão |
+
+### Escopo dos testes de segurança
+
+Os registros em `banner/testes/` são verificações locais do projeto, não uma auditoria independente. O roteiro de pentest cobre 31 casos de autenticação/autorização, SQL injection, acesso a arquivos, upload e cabeçalhos/CORS; não representa cobertura exaustiva do OWASP nem teste de infraestrutura. No relatório local de 13/11/2026, o Bandit apontou 4 itens (1 alto e 3 médios) e o `pip-audit` encontrou vulnerabilidades em 5 dependências. Esses resultados podem mudar com as versões; rode as verificações novamente antes de publicar.
+
+O alerta alto B324 do Bandit aponta o SHA-1 usado em `backend/services/recommendation_service.py` para gerar uma chave do cache de embeddings a partir da imagem e da categoria. Essa chave não é usada para autenticação ou proteção de senhas; ainda assim, colisões poderiam fazer entradas diferentes compartilharem um resultado do cache. O alerta não foi corrigido nem os testes de segurança refeitos.
 
 ---
 

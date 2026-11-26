@@ -1,0 +1,708 @@
+{
+ "maquina": {
+  "cpu": "Apple M1",
+  "ram_gb": 8,
+  "device": "cpu",
+  "torch": "2.4.1",
+  "python": "3.9.6"
+ },
+ "indexacao_s": 6.4,
+ "import_s": 7.8,
+ "primeira_busca_ms": 2684.3,
+ "resumos": [
+  {
+   "cenario": "foto_do_catalogo",
+   "n": 33,
+   "top1_pct": 90.9,
+   "top5_pct": 97.0,
+   "categoria_detectada_pct": 90.9,
+   "top1_mesma_categoria_pct": 97.0,
+   "top5_mesma_categoria_media": 1.67,
+   "ms_media": 495.1,
+   "ms_mediana": 457.1,
+   "ms_p95": 618.7,
+   "ms_min": 338.6,
+   "ms_max": 1147.8
+  },
+  {
+   "cenario": "foto_cliente_simulada",
+   "n": 33,
+   "top1_pct": 81.8,
+   "top5_pct": 93.9,
+   "categoria_detectada_pct": 84.8,
+   "top1_mesma_categoria_pct": 87.9,
+   "top5_mesma_categoria_media": 1.55,
+   "ms_media": 426.9,
+   "ms_mediana": 401.1,
+   "ms_p95": 570.7,
+   "ms_min": 295.8,
+   "ms_max": 661.9
+  }
+ ],
+ "linhas": {
+  "catalogo": [
+   {
+    "id": 1,
+    "categoria": "camisetas",
+    "ms": 1147.8,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 2,
+    "categoria": "camisetas",
+    "ms": 457.1,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 3,
+    "categoria": "camisetas",
+    "ms": 555.6,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 4,
+    "categoria": "camisetas",
+    "ms": 596.3,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 5,
+    "categoria": "camisetas",
+    "ms": 338.6,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 6,
+    "categoria": "camisetas",
+    "ms": 367.3,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 7,
+    "categoria": "camisetas",
+    "ms": 411.5,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 8,
+    "categoria": "camisetas",
+    "ms": 412.4,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 9,
+    "categoria": "calcas",
+    "ms": 546.4,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 10,
+    "categoria": "calcas",
+    "ms": 408.5,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 11,
+    "categoria": "calcas",
+    "ms": 599.2,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 12,
+    "categoria": "calcas",
+    "ms": 362.9,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 13,
+    "categoria": "calcas",
+    "ms": 375.9,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": false,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 14,
+    "categoria": "calcas",
+    "ms": 390.5,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 15,
+    "categoria": "jaquetas",
+    "ms": 477.7,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 16,
+    "categoria": "jaquetas",
+    "ms": 427.5,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 17,
+    "categoria": "jaquetas",
+    "ms": 339.6,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 18,
+    "categoria": "jaquetas",
+    "ms": 571.1,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 3
+   },
+   {
+    "id": 19,
+    "categoria": "jaquetas",
+    "ms": 401.5,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 3
+   },
+   {
+    "id": 20,
+    "categoria": "jaquetas",
+    "ms": 571.5,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 21,
+    "categoria": "jaquetas",
+    "ms": 354.1,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 22,
+    "categoria": "moletons",
+    "ms": 502.1,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 3
+   },
+   {
+    "id": 23,
+    "categoria": "moletons",
+    "ms": 600.5,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 24,
+    "categoria": "moletons",
+    "ms": 706.8,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 25,
+    "categoria": "moletons",
+    "ms": 615.0,
+    "top1": false,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 26,
+    "categoria": "moletons",
+    "ms": 424.9,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 27,
+    "categoria": "moletons",
+    "ms": 553.3,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 28,
+    "categoria": "shorts",
+    "ms": 403.2,
+    "top1": false,
+    "top5": false,
+    "cat_detectada_ok": false,
+    "top1_mesma_categoria": false,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 29,
+    "categoria": "shorts",
+    "ms": 380.5,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 30,
+    "categoria": "shorts",
+    "ms": 618.7,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 3
+   },
+   {
+    "id": 31,
+    "categoria": "shorts",
+    "ms": 508.4,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 3
+   },
+   {
+    "id": 32,
+    "categoria": "shorts",
+    "ms": 414.5,
+    "top1": false,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 33,
+    "categoria": "shorts",
+    "ms": 496.8,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": false,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   }
+  ],
+  "simulada": [
+   {
+    "id": 1,
+    "categoria": "camisetas",
+    "ms": 384.0,
+    "top1": false,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": false,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 2,
+    "categoria": "camisetas",
+    "ms": 397.7,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 3,
+    "categoria": "camisetas",
+    "ms": 661.9,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 4,
+    "categoria": "camisetas",
+    "ms": 442.7,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 5,
+    "categoria": "camisetas",
+    "ms": 458.7,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 6,
+    "categoria": "camisetas",
+    "ms": 297.0,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 7,
+    "categoria": "camisetas",
+    "ms": 396.2,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 8,
+    "categoria": "camisetas",
+    "ms": 540.7,
+    "top1": false,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": false,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 9,
+    "categoria": "calcas",
+    "ms": 295.8,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 10,
+    "categoria": "calcas",
+    "ms": 544.8,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 11,
+    "categoria": "calcas",
+    "ms": 326.2,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 12,
+    "categoria": "calcas",
+    "ms": 387.6,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 13,
+    "categoria": "calcas",
+    "ms": 369.4,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": false,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 14,
+    "categoria": "calcas",
+    "ms": 522.8,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 15,
+    "categoria": "jaquetas",
+    "ms": 405.8,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 16,
+    "categoria": "jaquetas",
+    "ms": 347.1,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 17,
+    "categoria": "jaquetas",
+    "ms": 430.0,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 18,
+    "categoria": "jaquetas",
+    "ms": 486.7,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 3
+   },
+   {
+    "id": 19,
+    "categoria": "jaquetas",
+    "ms": 459.0,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 20,
+    "categoria": "jaquetas",
+    "ms": 325.3,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 21,
+    "categoria": "jaquetas",
+    "ms": 336.6,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 22,
+    "categoria": "moletons",
+    "ms": 364.6,
+    "top1": false,
+    "top5": false,
+    "cat_detectada_ok": false,
+    "top1_mesma_categoria": false,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 23,
+    "categoria": "moletons",
+    "ms": 570.0,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 24,
+    "categoria": "moletons",
+    "ms": 458.7,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 25,
+    "categoria": "moletons",
+    "ms": 342.7,
+    "top1": false,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 26,
+    "categoria": "moletons",
+    "ms": 570.7,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 27,
+    "categoria": "moletons",
+    "ms": 345.1,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 28,
+    "categoria": "shorts",
+    "ms": 378.1,
+    "top1": false,
+    "top5": false,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 29,
+    "categoria": "shorts",
+    "ms": 401.1,
+    "top1": false,
+    "top5": true,
+    "cat_detectada_ok": false,
+    "top1_mesma_categoria": false,
+    "top5_mesma_categoria": 1
+   },
+   {
+    "id": 30,
+    "categoria": "shorts",
+    "ms": 356.9,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 3
+   },
+   {
+    "id": 31,
+    "categoria": "shorts",
+    "ms": 601.6,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": true,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 2
+   },
+   {
+    "id": 32,
+    "categoria": "shorts",
+    "ms": 474.6,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": false,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 3
+   },
+   {
+    "id": 33,
+    "categoria": "shorts",
+    "ms": 406.8,
+    "top1": true,
+    "top5": true,
+    "cat_detectada_ok": false,
+    "top1_mesma_categoria": true,
+    "top5_mesma_categoria": 1
+   }
+  ]
+ }
+}
